@@ -20,3 +20,9 @@ the buisiness needs to copy the same sections of the most recent term and assign
 i figured out that the TermId of the most recent term they had is 12
 so i selected all sections of it and inserted them into Summer 2027 term which has TermId = 13
 i used INSERT .... SELECT
+
+
+## Task 5
+- 5.22 it is not correct, he had to sort descending then take top 10
+
+

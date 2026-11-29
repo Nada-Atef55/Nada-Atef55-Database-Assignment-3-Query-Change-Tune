@@ -26,3 +26,47 @@ i used INSERT .... SELECT
 - 5.22 it is not correct, he had to sort descending then take top 10
 
 
+## Task 6
+- Scan operator -> Nested Loops for join -> Sort operator for orer by -> Select
+  i expected Nested Loops for join but sql server chose adaptive join [nested loops/hash match]
+
+- for StudentPRofiles table -> logical reads 2343, physical reads 0
+  for Invoices table -> logical reads 11007, physical reads 0
+  CPU time = 1673 ms,  elapsed time = 332 ms
+
+- actual plan operators :
+  - index scan : read table rows based on index
+  - computer scalar : performs mathmatical operations like the subtraction here
+  - adaptive join : performs the inner join operation 
+  - sort : performs ORDER BY
+  - top : gets the TOP (15) rows
+  - select : show the result rows
+
+- operators properties :
+  - index scan for Invoices :
+    - Actual Number Of Rows For All Executions -> 401623 [number of rows that sql server actually read]
+    - Estimated Number Of Rows For All Executions -> 205177 [number of rows that sql server expected to read]
+    - Estimated Operator Cost : 79% [how much this operator takes from the plan]
+
+  - index scan for for StudentProfiles :
+    - Actual Number Of Rows For All Executions -> 306324
+    - Estimated Number Of Rows For All Executions -> 419597 
+    - Estimated Operator Cost : 17%
+
+  - adaptive join :
+    - Actual Number Of Rows For All Executions -> 401623
+    - Estimated Number Of Rows For All Executions -> 205177 
+    - Estimated Operator Cost : 0%
+  
+  - sort :
+    - Actual Number Of Rows For All Executions -> 15
+    - Estimated Number Of Rows For All Executions -> 15 
+    - Estimated Operator Cost : 2%
+
+  - top :
+    - Actual Number Of Rows For All Executions -> 15
+    - Estimated Number Of Rows For All Executions -> 15 
+    - Estimated Operator Cost : 0%
+  
+
+

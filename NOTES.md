@@ -68,5 +68,10 @@ i used INSERT .... SELECT
     - Estimated Number Of Rows For All Executions -> 15 
     - Estimated Operator Cost : 0%
   
+## Task 7
+  for all answers, i am trying to make the column alone in a side in WHERE to make the index seek instead scan so the filter jumps directly to the required rows
+  - 7.8 => using LIKE with '%' at the beginning causes index scan instead of seek
+  
+
 
 

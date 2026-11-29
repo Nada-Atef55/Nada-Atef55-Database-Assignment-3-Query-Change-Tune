@@ -113,3 +113,12 @@ i used INSERT .... SELECT
 - 11.4 -> i used SELECT .. INTO to create a temp table and TOP to get 3 payment recorde and insert 
   them into the temp table, then i used TRUNCATE to empty this table
 - 11.5 -> i used DROP to delete the temp table faster than DELETE
+
+
+## Task 12
+- 12.1 -> i used OUTPUT INTO with UPDATE to get the old value and the new value for each updated row
+  in a temp table
+  then i inserted these changes into the AuditLogs table, finally i displayed each change occured on PassingScore column as needed
+
+- 12.2 -> i used DELETE FROM to delete announcements that expired more than 6 months ago,
+  and OUTPUT INTO to keep them into archive

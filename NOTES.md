@@ -71,7 +71,12 @@ i used INSERT .... SELECT
 ## Task 7
   for all answers, i am trying to make the column alone in a side in WHERE to make the index seek instead scan so the filter jumps directly to the required rows
   - 7.8 => using LIKE with '%' at the beginning causes index scan instead of seek
-  
 
+
+## Task 8
+  - the granted memory by sql server for the query was less than actual needed so it sorts portions of data in memory then spill it to tempdp, finally it merges the spilled data together to get the final result
+  - spill level 1 -> indicates that the complexity of spilling to tempdp was not high 
+  - it is slow because it needs to use the hard disk
+  - i fixed spill using index on the order by column so sql server doesn't need to sort, it only reads from the index 
 
 

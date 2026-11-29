@@ -122,3 +122,7 @@ i used INSERT .... SELECT
 
 - 12.2 -> i used DELETE FROM to delete announcements that expired more than 6 months ago,
   and OUTPUT INTO to keep them into archive
+
+
+## Task 13
+- i used MERGE to sync website courses with real courses in one statement

@@ -80,3 +80,20 @@ i used INSERT .... SELECT
   - i fixed spill using index on the order by column so sql server doesn't need to sort, it only reads from the index 
 
 
+## Task 9
+  - DISTINCT with no index
+    - sql server used 'Hash Match' operator to perform DISTINCT, this operator needs memory and works on 
+      unsorted data.
+      'Hash Match' creates hash table , for each value it gets the hash function result for it 
+      then put it into a bucket, if the bucket already has the same value this indicates a duplicate so ignore it and so on until it finishes all rows then reads the buckets to get the result
+
+    - sql server can use 'Stream Aggregate', this is cheaper but needs sorted data.
+      'Stream Aggregate' stores only one value (the first in order) then compares each following value with it, if matches so it is a duplicate and if not , put the current as one of the results
+      then take the other to continue comparing with it and so on
+
+  - DISTINCT with unique column
+    - i got no operator for distinct in the plan,
+      only index scan -> select
+      that is because the column is already unique (PK) so sql server just reads it
+  
+
